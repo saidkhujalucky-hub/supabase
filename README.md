@@ -1,11 +1,15 @@
 # Supabase + Next.js CRUD
 
-A simple student task manager built with **Next.js App Router**, **TypeScript**, and **Supabase**. It demonstrates all four CRUD operations:
+A simple student task manager built with **Next.js App Router**, **TypeScript**, and **Supabase**. It demonstrates all four CRUD operations. The static frontend is configured for GitHub Pages.
 
 - **Create** a task
 - **Read** the task list
 - **Update** a task's title, description, and completion status
 - **Delete** a task
+
+## Live demo
+
+[Open the GitHub Pages site](https://saidkhujalucky-hub.github.io/supabase/). The first deployment runs from the GitHub Actions workflow after Pages is configured for **GitHub Actions** in repository Settings → Pages.
 
 ## 1. Requirements
 
@@ -37,7 +41,13 @@ Open **SQL Editor** in Supabase and run the SQL from [supabase/schema.sql](supab
 
 The script creates the `tasks` table and enables Row Level Security. This classroom demo uses a public-read/write policy so CRUD works immediately without authentication. Do not use that policy for private or production data; replace it with authenticated-user policies before publishing real user data.
 
-## 5. Run
+## 5. Deploy to GitHub Pages
+
+The repository includes `.github/workflows/deploy.yml` and a Next.js static-export configuration. In GitHub, open **Settings → Pages**, set **Build and deployment → Source** to **GitHub Actions**, then push to `main` (or run the workflow manually under Actions). The workflow builds the site and publishes the `out` folder.
+
+GitHub Pages hosts only the static frontend. Supabase remains the database/API and must be configured with the URL and anon key at build time if you choose to provide them as GitHub Actions repository variables named `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY`. Never use a service-role key in the frontend.
+
+## 6. Run
 
 ```bash
 npm run dev
